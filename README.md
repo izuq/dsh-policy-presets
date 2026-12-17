@@ -2,6 +2,17 @@
 
 DeepSeek Harness 插件：**全局强制中文思考、全局预设提示词、电脑工具提示**，全部可在 DSH 设置里修改，不需要改代码。
 
+## 安装（无需手动 git clone）
+
+在另一台电脑的 DSH 中打开 **Plugins（插件）** 页面，选择添加/安装插件，填写以下任一安装源：
+
+- `https://github.com/izuq/dsh-policy-presets`
+- `github:izuq/dsh-policy-presets`
+
+DSH 内置的插件管理器会通过 pnpm 直接下载并安装（支持 Git 仓库规格，会自动识别仓库根目录的 `package.json`），不需要在终端执行 `git clone`。安装后按需在设置页调整工具路径等本机相关配置。
+
+要求 DSH 版本满足 `engines.dsh: >=0.3.0-rc.3`。
+
 ## 三项设置
 
 | 设置 | 字段 | 默认 | 说明 |
