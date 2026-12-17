@@ -1,0 +1,50 @@
+{
+  "name": "dsh-policy-presets",
+  "version": "0.3.0",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "icon.svg",
+  "description": "DeepSeek Harness 插件：全局强制中文思考、内置默认预设提示词（原 AGENTS.md 内容）与电脑工具列表（含简短说明与可按需读取的详细使用说明）。",
+  "files": [
+    "index.js",
+    "client.js",
+    "default-prompt.md",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "locale"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.3"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  }
+}
